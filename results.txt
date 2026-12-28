@@ -1,3 +1,5 @@
+73 recorded scenario display checks passed (60 typed and 13 causal); benchmark aggregates match embedded records.
+DOM-double presentation checks only; not fresh Python runs, real-world hallucination measurement or independent validation.
 PASS exact normalized match
 PASS false number
 PASS mismatched dimensions

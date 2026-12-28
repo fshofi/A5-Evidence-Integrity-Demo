@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-let html=fs.readFileSync(__dirname+'/index.html','utf8');let m=/<script id="engine">([\s\S]*?)<\/script>/.exec(html);assert(m);
+let html=fs.readFileSync(__dirname+'/workspace.html','utf8');let m=/<script id="engine">([\s\S]*?)<\/script>/.exec(html);assert(m);
 const sandbox={module:{exports:{}}};vm.runInNewContext(m[1],sandbox);const {verify}=sandbox.module.exports;
 const claim={metric:'recovery_window',value:'120',unit:'seconds'};
 const A={root:'A',text:'recovery_window: 120 seconds.'},B={root:'B',text:'recovery_window: 120000 milliseconds.'},C={root:'',text:''};
