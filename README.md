@@ -2,16 +2,16 @@
 
 **Architected & Engineered by Shofi Ahmed Uddin · Founder, CVDNA · AI-assisted implementation**
 
-[Launch the public A5 showcase](https://fshofi.github.io/A5-Evidence-Integrity-Demo/) · [Live-input fact checker](https://fshofi.github.io/A5-Evidence-Integrity-Demo/workspace.html)
+[Launch the public A5 showcase](https://fshofi.github.io/A5-Evidence-Integrity-Demo/) · [Interactive numerical claim checker](https://fshofi.github.io/A5-Evidence-Integrity-Demo/workspace.html)
 
-## Public showcase revision 1.5
+## Public showcase revision 1.5.1
 
-The public site now combines two complementary modules without changing the private v1.3/v1.4 baselines:
+The public showcase comprises two complementary diagnostic modules. Revision 1.5.1 refines interface terminology and instructions while preserving the v1.3/v1.4 computational baselines and recorded evidence:
 
-- **Context Engineering & Hallucination Containment Lab:** 60 recorded, authored synthetic typed cases and 13 separate causal proposal cases from v1.3. Four sectors, including aerospace, central banking, enterprise AI and institutional intelligence.
+- **Context Engineering & Hallucination Containment Lab:** 60 recorded, predefined structured synthetic cases and 13 separate causal proposal cases from v1.3. Four sectors, including aerospace, central banking, enterprise AI and institutional intelligence.
 - **Evidence Integrity Workspace:** the existing v1.4 browser companion, evaluating manually entered typed numerical claims, units and declared source identifiers, with optional counterevidence. No model calls or network transmission.
 
-The Lab displays selected, missing and excluded context, contradictions, citation binding, provenance, retrieval metrics on the declared label frame, exact numerical support, and abstention/escalation. It illustrates stale revisions, mandatory context omissions, context-budget loss, invalid citations/digests, shared roots, fabricated values, unsupported scope and typed rejection of instruction-like content. It is a recorded results viewer, not live retrieval or LLM evaluation.
+The benchmark presents selected, missing and excluded context, contradictions, citation binding, provenance, retrieval metrics on the declared label frame, exact numerical support, and abstention/escalation. It illustrates stale revisions, mandatory context omissions, context-budget loss, invalid citations/digests, shared roots, fabricated values, unsupported scope and typed rejection of instruction-like content. It is a recorded results viewer, not live retrieval or LLM evaluation.
 
 ## Measured evidence (fixed authored fixtures)
 
