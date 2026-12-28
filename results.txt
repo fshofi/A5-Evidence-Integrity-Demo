@@ -1,0 +1,22 @@
+PASS exact normalized match
+PASS false number
+PASS mismatched dimensions
+PASS same root normalized
+PASS missing second evidence
+PASS source conflict
+PASS counterevidence conflict
+PASS counterevidence missing identifier
+PASS injection suffix
+PASS wrong metric
+PASS reject NaN
+PASS reject Infinity
+PASS reject 1e2
+PASS reject -120
+PASS reject 120.0000001
+PASS reject 0120
+PASS claim metric injection
+PASS optional matching record
+PASS decimal exactness
+PASS large bounded values
+PASS untrusted unit key
+21 cases passed; fixed authored fixtures only.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>CVDNA A5 | Evidence Integrity Workspace</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#f1f5fa;background:#101925;--panel:#192638;--line:#344458;--muted:#aab9ca;--accent:#6bd2da;--warn:#ffd18b;--green:#9de3bf;--red:#ffada9}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:30px 24px 56px}header{border-bottom:1px solid var(--line);padding:8px 0 24px;margin-bottom:24px}.brand{color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.13em}h1{font-size:clamp(1.6rem,3.5vw,2.65rem);line-height:1.16;margin:12px 0}h2{font-size:1.15rem;margin:0 0 14px}p{line-height:1.5;margin:10px 0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px}label{display:block;font-weight:650;font-size:.9rem;margin:12px 0 7px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;background:#101925;border:1px solid #51647b;border-radius:7px;color:#f4f7fa;padding:11px 12px;min-width:0}textarea{min-height:70px;resize:vertical}input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.source{border-top:1px solid var(--line);padding-top:12px;margin-top:17px}small{display:block;color:var(--muted);line-height:1.5}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:1px solid #526780;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:700;background:#24374c;color:#f1f5fa}button.primary{background:var(--accent);color:#101925;border-color:var(--accent)}button:hover{filter:brightness(1.1)}.status{font-weight:800;font-size:1.5rem;overflow-wrap:anywhere;color:var(--warn)}.status.match{color:var(--green)}.status.bad{color:var(--red)}.trace{display:grid;gap:8px;padding:0;list-style:none}.trace li{padding:10px 12px;border:1px solid var(--line);border-radius:7px;overflow-wrap:anywhere}.trace b{display:block;color:var(--accent);font-size:.78rem;letter-spacing:.04em;margin-bottom:3px}.bound{border-left:3px solid var(--warn);padding-left:12px;font-size:.9rem}footer{font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}@media(max-width:780px){main{padding:18px 14px 34px}.layout{grid-template-columns:1fr;gap:0}.panel{padding:16px}.pair{grid-template-columns:1fr}.actions button{flex:1;min-width:120px}}
+</style></head><body><main>
+<header><div class="brand">CVDNA SCIENTIFIC DECISION ASSURANCE · A5</div><h1>Evidence Integrity Workspace</h1><p>Verify a structured numerical claim against evidence supplied here. The browser evaluates exact values, unit compatibility, and declared source consistency without sending data to a server.</p></header>
+<div class="layout"><form id="claimForm" class="panel" novalidate><h2>Claim & evidence</h2><div class="actions" style="margin-top:0"><button type="button" id="loadMatch">Load matching example</button><button type="button" id="loadConflict">Load conflicting example</button></div>
+<label for="metric">Claim metric</label><input id="metric" maxlength="40" placeholder="recovery_window" autocomplete="off" required>
+<div class="pair"><div><label for="value">Claim value</label><input id="value" maxlength="16" placeholder="120" inputmode="decimal" required></div><div><label for="unit">Unit</label><select id="unit"><option>seconds</option><option>milliseconds</option><option>hours</option><option>days</option><option>GBP</option><option>count</option></select></div></div>
+<p><small>Use a metric key of lowercase letters and underscores. Evidence must use the exact format <strong>metric: number unit.</strong> Decimals up to six places; no negative values, scientific notation or free-text interpretation.</small></p>
+<div class="source"><h2>Evidence A</h2><label for="rootA">Declared source identifier</label><input id="rootA" maxlength="120" placeholder="e.g. report-a / revision 2"><label for="textA">Exact quantitative evidence</label><textarea id="textA" maxlength="220" placeholder="recovery_window: 120 seconds."></textarea></div>
+<div class="source"><h2>Evidence B</h2><label for="rootB">Declared source identifier</label><input id="rootB" maxlength="120" placeholder="e.g. report-b / revision 2"><label for="textB">Exact quantitative evidence</label><textarea id="textB" maxlength="220" placeholder="recovery_window: 120000 milliseconds."></textarea></div>
+<div class="source"><h2>Optional counterevidence</h2><label for="rootC">Declared source identifier</label><input id="rootC" maxlength="120"><label for="textC">Exact quantitative evidence</label><textarea id="textC" maxlength="220" placeholder="recovery_window: 180 seconds."></textarea></div>
+<div class="actions"><button class="primary" type="submit">Verify claim</button><button type="button" id="clear">Clear</button></div></form>
+<div><section class="panel" aria-live="polite"><h2>Verification result</h2><div id="verdict" class="status">READY — awaiting input</div><p id="reason">Enter the claim and two declared source records to begin.</p><ul id="trace" class="trace"></ul><div class="bound"><strong>Execution authority: WITHHELD</strong><p>No source independence, scientific truth, freshness, or operational authority is established.</p></div></section>
+<section class="panel"><h2>Interpretation</h2><p><strong style="color:var(--green)">MATCHES SUPPLIED EVIDENCE</strong> — two different declared source identifiers have exact typed support after unit normalization.</p><p><strong style="color:var(--warn)">HOLD</strong> — incomplete, malformed, incompatible or insufficient evidence.</p><p><strong style="color:var(--red)">ESCALATE</strong> — evidence about the same metric contains incompatible quantitative values.</p><p><small>Source identifiers are self-declared and can be false. A match is not independent verification, retrieval, or model hallucination accuracy. This workspace is a bounded JavaScript companion to the existing A5 Python diagnostic, not a full port of the engine.</small></p></section></div></div>
+<footer>Architected & Engineered by Shofi Ahmed Uddin · Founder, CVDNA · AI-assisted implementation. Offline diagnostic; no network calls. Do not enter confidential information on shared devices.</footer></main>
+<script id="engine">
+"use strict";
+const UNIT = Object.freeze({seconds:["time",1000n],milliseconds:["time",1n],hours:["time",3600000n],days:["time",86400000n],GBP:["money",1n],count:["count",1n]});
+const METRIC=/^[a-z][a-z_]{0,39}$/;
+const NUMBER=/^(0|[1-9][0-9]{0,8})(\.[0-9]{1,6})?$/;
+const FORM=/^([a-z][a-z_]{0,39}): ((?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,6})?) (seconds|milliseconds|hours|days|GBP|count)\.$/;
+function qty(v,u){if(typeof v!=="string"||!NUMBER.test(v)||!Object.prototype.hasOwnProperty.call(UNIT,u))throw Error("Invalid value or unit.");const [whole,frac=""]=v.split(".");return [UNIT[u][0],(BigInt(whole)*1000000n+BigInt(frac.padEnd(6,"0")))*UNIT[u][1]]}
+function same(a,b){return a[0]===b[0]&&a[1]===b[1]}
+function verify(claim,sources){
+ const trace=[];const finish=(status,reason)=>({status,reason,trace,effects_authorised:false,source_independence_verified:false,scientific_truth_determined:false});
+ if(!claim||typeof claim.metric!=="string"||!METRIC.test(claim.metric))return finish("HOLD","Invalid metric key.");
+ let q;try{q=qty(claim.value,claim.unit)}catch(e){return finish("HOLD",e.message)}
+ trace.push(["Claim",claim.metric+": "+claim.value+" "+claim.unit]);
+ if(!Array.isArray(sources)||sources.length!==3)return finish("HOLD","Expected two declared sources and optional counterevidence.");
+ const parsed=[];
+ for(let i=0;i<3;i++){const s=sources[i];if(!s||typeof s.root!=="string"||typeof s.text!=="string")return finish("HOLD","Invalid source record.");
+  const root=s.root.trim().normalize("NFKC").toLowerCase(),txt=s.text.trim();
+  if(i===2&&!root&&!txt)continue;
+  if(!root||!txt||root.length>120||txt.length>220)return finish("HOLD","Missing or oversized source evidence "+(i+1)+".");
+  const m=FORM.exec(txt);if(!m)return finish("HOLD","Source "+(i+1)+" is outside the strict evidence grammar.");
+  if(m[1]!==claim.metric)return finish("HOLD","Source "+(i+1)+" concerns a different metric.");
+  const v=qty(m[2],m[3]);if(v[0]!==q[0])return finish("HOLD","Source "+(i+1)+" has incompatible dimensions.");
+  trace.push(["Source "+(i+1),s.root.trim()+" — "+txt]);parsed.push({root,v})
+ }
+ if(parsed.some(s=>!same(s.v,parsed[0].v)))return finish("ESCALATE","Supplied evidence conflicts on this metric.");
+ if(!same(parsed[0].v,q))return finish("HOLD","The claimed value differs from all supplied quantitative evidence.");
+ if(new Set(parsed.slice(0,2).map(s=>s.root)).size<2)return finish("HOLD","Evidence A and B share the same declared source identifier.");
+ return finish("MATCH","Both required records match the claim; provenance and source independence remain unverified.");
+}
+if(typeof module!=="undefined")module.exports={verify,qty};
+</script>
+<script>
+const el=id=>document.getElementById(id);
+function paint(result){el("verdict").textContent=result.status==="MATCH"?"MATCHES SUPPLIED EVIDENCE":result.status;el("verdict").className="status "+(result.status==="MATCH"?"match":result.status==="ESCALATE"?"bad":"");el("reason").textContent=result.reason;el("trace").replaceChildren(...result.trace.map(([label,value])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=label;li.append(b,document.createTextNode(value));return li}));}
+function example(conflict){el("metric").value="recovery_window";el("value").value="120";el("unit").value="seconds";el("rootA").value="synthetic-report-a";el("textA").value="recovery_window: 120 seconds.";el("rootB").value="synthetic-report-b";el("textB").value="recovery_window: 120000 milliseconds.";el("rootC").value=conflict?"synthetic-counter-report":"";el("textC").value=conflict?"recovery_window: 180 seconds.":"";el("verdict").textContent="READY — example loaded";el("verdict").className="status";el("reason").textContent="Select Verify claim to evaluate the authored example.";el("trace").replaceChildren();}
+el("loadMatch").addEventListener("click",()=>example(false));el("loadConflict").addEventListener("click",()=>example(true));el("clear").addEventListener("click",()=>{el("claimForm").reset();el("verdict").textContent="READY — awaiting input";el("verdict").className="status";el("reason").textContent="Enter the claim and supporting evidence.";el("trace").replaceChildren();});
+el("claimForm").addEventListener("submit",e=>{e.preventDefault();paint(verify({metric:el("metric").value.trim(),value:el("value").value.trim(),unit:el("unit").value},["A","B","C"].map(k=>({root:el("root"+k).value,text:el("text"+k).value}))));});
+</script></body></html>

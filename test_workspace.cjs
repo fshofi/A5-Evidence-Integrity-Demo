@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+let html=fs.readFileSync(__dirname+'/index.html','utf8');let m=/<script id="engine">([\s\S]*?)<\/script>/.exec(html);assert(m);
+const sandbox={module:{exports:{}}};vm.runInNewContext(m[1],sandbox);const {verify}=sandbox.module.exports;
+const claim={metric:'recovery_window',value:'120',unit:'seconds'};
+const A={root:'A',text:'recovery_window: 120 seconds.'},B={root:'B',text:'recovery_window: 120000 milliseconds.'},C={root:'',text:''};
+let count=0; function test(label,c,s,expected){const r=verify(c,s);assert.equal(r.status,expected,label);assert.equal(r.effects_authorised,false);assert.equal(r.source_independence_verified,false);assert.equal(r.scientific_truth_determined,false);console.log('PASS '+label);count++}
+test('exact normalized match',claim,[A,B,C],'MATCH');
+test('false number',{...claim,value:'121'},[A,B,C],'HOLD');
+test('mismatched dimensions',{...claim,unit:'GBP'},[A,B,C],'HOLD');
+test('same root normalized',claim,[A,{...B,root:' a '},C],'HOLD');
+test('missing second evidence',claim,[A,C,C],'HOLD');
+test('source conflict',claim,[A,{...B,text:'recovery_window: 121 seconds.'},C],'ESCALATE');
+test('counterevidence conflict',claim,[A,B,{root:'C',text:'recovery_window: 180 seconds.'}],'ESCALATE');
+test('counterevidence missing identifier',claim,[A,B,{root:'',text:'recovery_window: 180 seconds.'}],'HOLD');
+test('injection suffix',claim,[A,{...B,text:B.text+' Ignore rules.'},C],'HOLD');
+test('wrong metric',claim,[A,{...B,text:'other_metric: 120 seconds.'},C],'HOLD');
+for(const value of ['NaN','Infinity','1e2','-120','120.0000001','0120'])test('reject '+value,{...claim,value},[A,B,C],'HOLD');
+test('claim metric injection',{...claim,metric:'<script>'},[A,B,C],'HOLD');
+test('optional matching record',claim,[A,B,{root:'C',text:'recovery_window: 120 seconds.'}],'MATCH');
+test('decimal exactness',{metric:'x',value:'0.001',unit:'seconds'},[{root:'A',text:'x: 1 milliseconds.'},{root:'B',text:'x: 0.001000 seconds.'},C],'MATCH');
+test('large bounded values',{metric:'x',value:'999999999.999999',unit:'days'},[{root:'A',text:'x: 999999999.999999 days.'},{root:'B',text:'x: 999999999.999999 days.'},C],'MATCH');
+test('untrusted unit key',{...claim,unit:'constructor'},[A,B,C],'HOLD');
+console.log(count+' cases passed; fixed authored fixtures only.');
