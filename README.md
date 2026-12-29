@@ -4,9 +4,9 @@
 
 [Launch the public A5 showcase](https://fshofi.github.io/A5-Evidence-Integrity-Demo/) · [Interactive numerical claim checker](https://fshofi.github.io/A5-Evidence-Integrity-Demo/workspace.html)
 
-## Public showcase revision 1.5.1
+## Public showcase revision 1.5.2
 
-The public showcase comprises two complementary diagnostic modules. Revision 1.5.1 refines interface terminology and instructions while preserving the v1.3/v1.4 computational baselines and recorded evidence:
+The public showcase comprises two complementary diagnostic modules. Revision 1.5.2 improves typography, visual hierarchy, mobile legibility, and human-readable claim presentation while preserving the v1.3/v1.4 computational baselines and recorded evidence:
 
 - **Context Engineering & Hallucination Containment Lab:** 60 recorded, predefined structured synthetic cases and 13 separate causal proposal cases from v1.3. Four sectors, including aerospace, central banking, enterprise AI and institutional intelligence.
 - **Evidence Integrity Workspace:** the existing v1.4 browser companion, evaluating manually entered typed numerical claims, units and declared source identifiers, with optional counterevidence. No model calls or network transmission.
